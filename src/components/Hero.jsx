@@ -8,7 +8,7 @@ const Hero = () => {
     setIsVisible(true);
   }, []);
 
-  // Cleaned background URLs
+  // Background images
   const heroBackgrounds = [
     "https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=1600&q=80",
     "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=1600&q=80",
@@ -47,7 +47,6 @@ const Hero = () => {
       <div className="relative z-20 flex items-center justify-center h-full">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-20">
           <div className="flex flex-col lg:flex-row gap-4 items-center justify-between">
-            
             {/* Left Content */}
             <div className="max-w-2xl transition-all duration-1000 transform">
               <h1 className="text-6xl md:text-7xl font-bold text-white mb-8 leading-tight">
@@ -123,7 +122,9 @@ const Hero = () => {
             {/* Right Stats Card */}
             <div
               className={`w-full max-w-md transition-all duration-1000 delay-500 transform ${
-                isVisible ? "translate-y-0 opacity-100" : "translate-y-20 opacity-0"
+                isVisible
+                  ? "translate-y-0 opacity-100"
+                  : "translate-y-20 opacity-0"
               } hidden lg:block`}
             >
               <div className="bg-black/40 backdrop-blur-md p-8 rounded-3xl border border-white/10 shadow-xl relative overflow-hidden">
@@ -133,7 +134,9 @@ const Hero = () => {
 
                 <div className="relative z-10">
                   <div className="flex items-center justify-between mb-8">
-                    <h3 className="text-2xl font-semibold text-white">Why Choose Us</h3>
+                    <h3 className="text-2xl font-semibold text-white">
+                      Why Choose Us
+                    </h3>
                     <div className="flex space-x-1">
                       <span className="h-2 w-2 rounded-full bg-red-400"></span>
                       <span className="h-2 w-2 rounded-full bg-white/50"></span>
@@ -229,6 +232,30 @@ const Hero = () => {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Scroll Down Arrow */}
+      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-30">
+        <a
+          href="#classes"
+          className="group flex flex-col items-center cursor-pointer"
+        >
+          <span className="text-white text-sm mb-2">Scroll Down</span>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="w-8 h-8 text-red-500 animate-bounce group-hover:text-red-400 transition-colors duration-300"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M19 9l-7 7-7-7"
+            />
+          </svg>
+        </a>
       </div>
     </section>
   );

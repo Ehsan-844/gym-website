@@ -1,14 +1,35 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import {
   FaFacebookF,
   FaInstagram,
   FaTwitter,
   FaYoutube,
+  FaArrowUp,
 } from "react-icons/fa";
 
 const Footer = () => {
+  const [showScroll, setShowScroll] = useState(false);
+
+  // Show the scroll-up button after scrolling down a bit
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 300) {
+        setShowScroll(true);
+      } else {
+        setShowScroll(false);
+      }
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Scroll smoothly to top
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
-    <footer className="bg-[#0b0c10] text-gray-300 pt-16 pb-10">
+    <footer className="bg-[#0b0c10] text-gray-300 pt-16 pb-10 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10">
         {/* Brand Info */}
         <div>
@@ -37,9 +58,7 @@ const Footer = () => {
 
         {/* Quick Links */}
         <div>
-          <h4 className="text-white font-semibold text-lg mb-4">
-            Quick Links
-          </h4>
+          <h4 className="text-white font-semibold text-lg mb-4">Quick Links</h4>
           <ul className="space-y-2 text-gray-400">
             <li>
               <a href="#" className="hover:text-red-500 transition">
@@ -117,6 +136,17 @@ const Footer = () => {
       <div className="border-t border-gray-800 mt-12 pt-6 text-center text-gray-500 text-sm">
         © {new Date().getFullYear()} FitLife. All rights reserved.
       </div>
+
+      {/* Scroll To Top Arrow */}
+      {showScroll && (
+        <button
+          onClick={scrollToTop}
+          className="fixed bottom-8 right-8 bg-red-600 text-white p-3 rounded-full shadow-lg hover:bg-red-700 transition-all duration-300 animate-bounce"
+          aria-label="Scroll to top"
+        >
+          <FaArrowUp className="text-xl" />
+        </button>
+      )}
     </footer>
   );
 };

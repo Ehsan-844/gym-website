@@ -85,6 +85,7 @@ const Classes = () => {
       image:
         "https://cdn.mos.cms.futurecdn.net/Uk7BrT9UGpwg9PEsxmExvV.jpg",
     },
+    
   ];
 
   const categories = ["All", "Cardio", "Strength", "Flexibility", "Mind & Body"];

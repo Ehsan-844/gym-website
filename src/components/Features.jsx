@@ -88,22 +88,34 @@ const Features = () => {
         {/* Features */}
         <div className="relative mt-20">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-10">
+            {/* Left Section */}
             <div className="lg:col-span-1">
-              <div className="sticky top-32 space-y-2">
+              <div className="sticky top-32 space-y-3">
                 {features.map((feature) => (
                   <motion.div
                     key={feature.id}
-                    whileHover={{ scale: 1.03 }}
-                    whileTap={{ scale: 0.98 }}
+                    whileHover={{
+                      scale: 1.05,
+                      rotateX: 5,
+                      rotateY: -5,
+                      boxShadow: "0 10px 25px rgba(0,0,0,0.2)",
+                    }}
+                    whileTap={{ scale: 0.97 }}
                     onClick={() => setActiveFeature(feature.id)}
-                    className={`group relative p-5 rounded-xl transition-all duration-300 cursor-pointer ${
+                    className={`relative p-5 rounded-xl transition-all duration-300 cursor-pointer transform-gpu ${
                       activeFeature === feature.id
-                        ? "bg-red-600 text-white shadow-lg scale-[1.02]"
+                        ? "bg-red-600 text-white shadow-xl scale-[1.02]"
                         : "bg-white hover:bg-gray-100"
                     }`}
                   >
                     <div className="flex items-start">
-                      <div className="p-3 rounded-lg text-3xl">
+                      <div
+                        className={`p-3 rounded-lg text-3xl transition-colors duration-300 ${
+                          activeFeature === feature.id
+                            ? "bg-white/20"
+                            : "bg-gray-100"
+                        }`}
+                      >
                         {feature.icon}
                       </div>
                       <div className="ml-4">
@@ -111,7 +123,7 @@ const Features = () => {
                           {feature.title}
                         </h3>
                         <p
-                          className={`text-sm mt-1 line-clamp-2 ${
+                          className={`text-sm mt-1 line-clamp-2 transition-colors duration-300 ${
                             activeFeature === feature.id
                               ? "text-gray-100"
                               : "text-gray-600"
@@ -126,17 +138,18 @@ const Features = () => {
               </div>
             </div>
 
+            {/* Right Section (Image Preview) */}
             <motion.div
               layout
               transition={{ duration: 0.6, ease: "easeInOut" }}
               className="lg:col-span-2 relative h-[500px] lg:h-auto"
             >
-              <div className="w-full h-full rounded-2xl overflow-hidden shadow-2xl">
+              <div className="w-full h-full rounded-2xl overflow-hidden shadow-2xl relative">
                 <motion.div
                   key={activeFeature}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.5 }}
+                  initial={{ opacity: 0, scale: 1.05 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.6, ease: "easeInOut" }}
                   className="absolute inset-0"
                 >
                   <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent z-10"></div>
@@ -157,7 +170,7 @@ const Features = () => {
             </motion.div>
           </div>
 
-          {/* Stats */}
+          {/* Stats Section */}
           <div className="mt-24 grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
               ["50+", "Fitness Classes"],
@@ -165,18 +178,26 @@ const Features = () => {
               ["20+", "Expert Trainers"],
               ["1K+", "Happy Members"],
             ].map(([num, label]) => (
-              <div key={label} className="p-6 bg-white rounded-xl shadow-sm text-center">
-                <div className="text-red-600 text-4xl font-bold mb-1">{num}</div>
+              <motion.div
+                key={label}
+                whileHover={{ scale: 1.05, rotateX: 3, rotateY: -3 }}
+                className="p-6 bg-white rounded-xl shadow-md text-center transition-transform duration-300"
+              >
+                <div className="text-red-600 text-4xl font-bold mb-1">
+                  {num}
+                </div>
                 <p className="text-gray-600">{label}</p>
-              </div>
+              </motion.div>
             ))}
           </div>
 
-          {/* CTA */}
+          {/* CTA Button */}
           <div className="mt-20 text-center">
-            <a
+            <motion.a
+              whileHover={{ scale: 1.07 }}
+              whileTap={{ scale: 0.97 }}
               href="#pricing"
-              className="inline-flex items-center justify-center bg-red-600 text-white px-8 py-4 rounded-full font-medium text-lg hover:bg-red-700 transition-all duration-300 transform hover:scale-105"
+              className="inline-flex items-center justify-center bg-red-600 text-white px-8 py-4 rounded-full font-medium text-lg hover:bg-red-700 transition-all duration-300"
             >
               Explore Our Membership Options
               <svg
@@ -192,7 +213,7 @@ const Features = () => {
                   d="M17 8l4 4m0 0l-4 4m4-4H3"
                 />
               </svg>
-            </a>
+            </motion.a>
           </div>
         </div>
       </div>
