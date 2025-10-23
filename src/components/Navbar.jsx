@@ -7,25 +7,21 @@ const Navbar = ({ activeSection }) => {
 
   const toggleMenu = () => setIsOpen(!isOpen);
 
-  // Change navbar style on scroll
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 80);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Enable smooth scrolling for all internal links
   useEffect(() => {
     const links = document.querySelectorAll("a[href^='#']");
-    links.forEach(link => {
-      link.addEventListener("click", e => {
+    links.forEach((link) => {
+      link.addEventListener("click", (e) => {
         e.preventDefault();
         const target = document.querySelector(link.getAttribute("href"));
         if (target) {
           target.scrollIntoView({ behavior: "smooth" });
-          setIsOpen(false); // close mobile menu
+          setIsOpen(false);
         }
       });
     });
@@ -44,12 +40,14 @@ const Navbar = ({ activeSection }) => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-        scrolled ? "bg-white/95 backdrop-blur-md shadow-lg" : "bg-transparent"
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
+        scrolled
+          ? "bg-white/95 backdrop-blur-md shadow-lg"
+          : "bg-gradient-to-b from-black/60 to-transparent"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-20">
+        <div className="flex justify-between h-20 items-center">
           {/* Logo */}
           <div className="flex items-center space-x-2">
             <span
@@ -81,9 +79,7 @@ const Navbar = ({ activeSection }) => {
                 }`}
               >
                 {link.name}
-                <span
-                  className={`absolute bottom-0 left-0 w-full h-0.5 bg-red-600 transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300`}
-                ></span>
+                <span className="absolute bottom-0 left-0 w-full h-0.5 bg-red-600 transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
               </a>
             ))}
 
@@ -92,7 +88,7 @@ const Navbar = ({ activeSection }) => {
               className={`ml-3 px-6 py-2 rounded-full font-medium text-sm transition-all duration-300 transform hover:translate-y-[-2px] ${
                 scrolled
                   ? "bg-red-600 text-white hover:bg-red-700 hover:shadow-lg"
-                  : "bg-white text-red-700 hover:bg-gray-100"
+                  : "bg-white/90 text-red-700 hover:bg-white"
               }`}
             >
               Join Now
@@ -103,7 +99,7 @@ const Navbar = ({ activeSection }) => {
           <div className="lg:hidden flex items-center">
             <button
               onClick={toggleMenu}
-              className={`p-2 rounded-full focus:outline-none focus:ring-2 focus:ring-inset focus:ring-red-500 ${
+              className={`p-2 rounded-full focus:outline-none ${
                 scrolled ? "text-gray-800" : "text-white"
               }`}
             >
@@ -112,7 +108,6 @@ const Navbar = ({ activeSection }) => {
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
-                aria-hidden="true"
               >
                 {isOpen ? (
                   <path
@@ -138,7 +133,9 @@ const Navbar = ({ activeSection }) => {
       {/* Mobile Menu */}
       <div
         className={`lg:hidden transition-all duration-300 ease-in-out ${
-          isOpen ? "max-h-[420px] opacity-100" : "max-h-0 opacity-0 overflow-hidden"
+          isOpen
+            ? "max-h-[420px] opacity-100"
+            : "max-h-0 opacity-0 overflow-hidden"
         }`}
       >
         <div className="px-3 pt-2 pb-3 space-y-1 bg-white/95 backdrop-blur-md shadow-lg border-t border-gray-100">

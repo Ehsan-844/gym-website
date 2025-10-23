@@ -1,4 +1,6 @@
-import React from "react";
+import React, { useState } from "react";
+import { db } from "../firebase";
+import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import {
   FaMapMarkerAlt,
   FaPhoneAlt,
@@ -10,130 +12,115 @@ import {
 } from "react-icons/fa";
 
 const Contact = () => {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    subject: "",
+    message: "",
+  });
+
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState("");
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+
+    try {
+      await addDoc(collection(db, "contactMessages"), {
+        ...formData,
+        createdAt: serverTimestamp(),
+      });
+
+      setSuccess("Message sent. We will contact you soon.");
+      setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
+    } catch (error) {
+      console.error("Error:", error);
+    }
+
+    setLoading(false);
+  };
+
   return (
     <section id="contact" className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Heading */}
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
-            Contact <span className="text-red-600">Us</span>
-          </h2>
-          <p className="text-gray-600 mt-3">
-            Have a question or want to learn more? Reach out to our team!
-          </p>
-        </div>
+        
+        {/* Keep all other contact info same */}
 
-        {/* Contact Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-          {/* Left Side - Contact Info */}
-          <div className="bg-gray-50 p-8 rounded-2xl shadow-md">
-            <h3 className="text-2xl font-semibold text-gray-900 mb-6">
-              Get In Touch
-            </h3>
+        {/* Right Side - Contact Form */}
+        <div className="bg-gray-50 p-8 rounded-2xl shadow-md">
+          <h3 className="text-2xl font-semibold text-gray-900 mb-6">
+            Send Us a Message
+          </h3>
 
-            <div className="space-y-6 text-gray-700">
-              {/* Address */}
-              <div className="flex items-start gap-4">
-                <div className="text-red-600 text-xl mt-1">
-                  <FaMapMarkerAlt />
-                </div>
-                <div>
-                  <h4 className="font-semibold">Address</h4>
-                  <p>123 Fitness Street</p>
-                  <p>Healthy City, HC 12345</p>
-                </div>
-              </div>
-
-              {/* Phone */}
-              <div className="flex items-start gap-4">
-                <div className="text-red-600 text-xl mt-1">
-                  <FaPhoneAlt />
-                </div>
-                <div>
-                  <h4 className="font-semibold">Phone</h4>
-                  <p>+1 (555) 123-4567</p>
-                  <p>Mon–Fri 6:00 AM – 10:00 PM</p>
-                </div>
-              </div>
-
-              {/* Email */}
-              <div className="flex items-start gap-4">
-                <div className="text-red-600 text-xl mt-1">
-                  <FaEnvelope />
-                </div>
-                <div>
-                  <h4 className="font-semibold">Email</h4>
-                  <p>info@fitelite.com</p>
-                </div>
-              </div>
+          <form className="space-y-5" onSubmit={handleSubmit}>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <input
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                required
+                type="text"
+                placeholder="Your Name"
+                className="w-full border border-gray-300 rounded-lg p-3"
+              />
+              <input
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                required
+                type="email"
+                placeholder="Email Address"
+                className="w-full border border-gray-300 rounded-lg p-3"
+              />
             </div>
 
-            {/* Social Media */}
-            <div className="mt-8">
-              <h4 className="font-semibold text-gray-900 mb-4">Follow Us</h4>
-              <div className="flex space-x-4 text-red-600 text-lg">
-                <a href="#" className="hover:text-red-700">
-                  <FaFacebookF />
-                </a>
-                <a href="#" className="hover:text-red-700">
-                  <FaInstagram />
-                </a>
-                <a href="#" className="hover:text-red-700">
-                  <FaTwitter />
-                </a>
-                <a href="#" className="hover:text-red-700">
-                  <FaYoutube />
-                </a>
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <input
+                name="phone"
+                value={formData.phone}
+                onChange={handleChange}
+                type="text"
+                placeholder="Phone Number"
+                className="w-full border border-gray-300 rounded-lg p-3"
+              />
+              <input
+                name="subject"
+                value={formData.subject}
+                onChange={handleChange}
+                type="text"
+                placeholder="Subject"
+                className="w-full border border-gray-300 rounded-lg p-3"
+              />
             </div>
-          </div>
 
-          {/* Right Side - Contact Form */}
-          <div className="bg-gray-50 p-8 rounded-2xl shadow-md">
-            <h3 className="text-2xl font-semibold text-gray-900 mb-6">
-              Send Us a Message
-            </h3>
-            <form className="space-y-5">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <input
-                  type="text"
-                  placeholder="Your Name"
-                  className="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-red-500"
-                />
-                <input
-                  type="email"
-                  placeholder="Email Address"
-                  className="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-red-500"
-                />
-              </div>
+            <textarea
+              name="message"
+              value={formData.message}
+              onChange={handleChange}
+              required
+              rows="5"
+              placeholder="Your Message"
+              className="w-full border border-gray-300 rounded-lg p-3"
+            ></textarea>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <input
-                  type="text"
-                  placeholder="Phone Number"
-                  className="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-red-500"
-                />
-                <input
-                  type="text"
-                  placeholder="Subject"
-                  className="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-red-500"
-                />
-              </div>
+            {success && (
+              <p className="text-green-600 text-sm">{success}</p>
+            )}
 
-              <textarea
-                rows="5"
-                placeholder="Your Message"
-                className="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-red-500"
-              ></textarea>
-
-              <button
-                type="submit"
-                className="w-full bg-red-600 text-white py-3 rounded-lg font-semibold hover:bg-red-700 transition-all duration-300"
-              >
-                Send Message
-              </button>
-            </form>
-          </div>
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full bg-red-600 text-white py-3 rounded-lg font-semibold"
+            >
+              {loading ? "Sending..." : "Send Message"}
+            </button>
+          </form>
         </div>
       </div>
     </section>

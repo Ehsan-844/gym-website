@@ -1,3 +1,4 @@
+// Hero.jsx
 import React, { useEffect, useState } from "react";
 
 const Hero = () => {
@@ -8,7 +9,6 @@ const Hero = () => {
     setIsVisible(true);
   }, []);
 
-  // Background images
   const heroBackgrounds = [
     "https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=1600&q=80",
     "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=1600&q=80",
@@ -23,13 +23,11 @@ const Hero = () => {
   }, []);
 
   return (
-    <section id="home" className="relative h-screen overflow-hidden">
+    <section id="home" className="relative h-screen overflow-hidden pt-20">
       {/* Background Slider */}
       <div className="absolute inset-0 z-0">
-        {/* Overlay */}
         <div className="absolute inset-0 bg-gradient-to-br from-black/80 via-black/70 to-black/40 z-10"></div>
 
-        {/* Image Layers */}
         {heroBackgrounds.map((bg, index) => (
           <div
             key={index}
@@ -128,7 +126,6 @@ const Hero = () => {
               } hidden lg:block`}
             >
               <div className="bg-black/40 backdrop-blur-md p-8 rounded-3xl border border-white/10 shadow-xl relative overflow-hidden">
-                {/* Decorative gradients */}
                 <div className="absolute top-0 right-0 w-40 h-40 bg-red-600/20 rounded-full blur-2xl transform translate-x-20 -translate-y-20"></div>
                 <div className="absolute bottom-0 left-0 w-32 h-32 bg-red-400/20 rounded-full blur-2xl transform -translate-x-16"></div>
 
